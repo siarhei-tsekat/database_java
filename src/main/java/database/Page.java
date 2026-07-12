@@ -43,19 +43,9 @@ public class Page {
         return buffer.get(offset);
     }
 
-    public void writeByte(int offset, byte value) {
-        checkBounds(offset, Byte.BYTES);
-        buffer.put(offset, value);
-    }
-
     public short readShort(int offset) {
         checkBounds(offset, Short.BYTES);
         return buffer.getShort(offset);
-    }
-
-    public void writeShort(int offset, short value) {
-        checkBounds(offset, Short.BYTES);
-        buffer.putShort(offset, value);
     }
 
     public int readInt(int offset) {
@@ -63,9 +53,9 @@ public class Page {
         return buffer.getInt(offset);
     }
 
-    public void writeInt(int offset, int value) {
-        checkBounds(offset, Integer.BYTES);
-        buffer.putInt(offset, value);
+    public byte[] readBytes(int offset, int length) {
+        checkBounds(offset, length);
+        return Arrays.copyOfRange(data, offset, offset + length);
     }
 
     public long readLong(int offset) {
@@ -73,14 +63,24 @@ public class Page {
         return buffer.getLong(offset);
     }
 
+    public void writeByte(int offset, byte value) {
+        checkBounds(offset, Byte.BYTES);
+        buffer.put(offset, value);
+    }
+
+    public void writeShort(int offset, short value) {
+        checkBounds(offset, Short.BYTES);
+        buffer.putShort(offset, value);
+    }
+
+    public void writeInt(int offset, int value) {
+        checkBounds(offset, Integer.BYTES);
+        buffer.putInt(offset, value);
+    }
+
     public void writeLong(int offset, long value) {
         checkBounds(offset, Long.BYTES);
         buffer.putLong(offset, value);
-    }
-
-    public byte[] readBytes(int offset, int length) {
-        checkBounds(offset, length);
-        return Arrays.copyOfRange(data, offset, offset + length);
     }
 
     public void writeBytes(int offset, byte[] source) {
